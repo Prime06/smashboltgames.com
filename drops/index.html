@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitch Drops | Stream Animals</title>
+<meta name="description" content="Connect your Twitch account to Stream Animals to receive Twitch Drops rewards.">
+<link rel="canonical" href="https://www.smashboltgames.com/drops/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smash Bolt Games">
+<meta property="og:title" content="Twitch Drops | Stream Animals">
+<meta property="og:description" content="Connect your Twitch account to Stream Animals to receive Twitch Drops rewards.">
+<meta property="og:url" content="https://www.smashboltgames.com/drops/">
+<meta property="og:image" content="https://www.smashboltgames.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1d34">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/favicon-64.png" alt="" width="36" height="36">Smash Bolt Games</a>
+    <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/stream-animals/">Stream Animals</a><a href="/support/">Support</a><a href="/drops/" aria-current="page">Twitch Drops</a></nav>
+  </div>
+</header>
+<main id="main">
+<section>
+  <div class="wrap">
+    <div class="panel">
+      <img src="/assets/img/sa-logo.webp" alt="Stream Animals" width="900" height="435" style="max-width:260px;margin:0 auto 16px">
+      <div class="eyebrow">Twitch Drops</div>
+      <h1>Connect Twitch to Stream Animals</h1>
+      <p class="muted">Watch Stream Animals on Twitch during a Drops campaign to earn Treats and drop-only cosmetics. Connect your Twitch account here so we can send your rewards to your animal.</p>
+      <!-- Connection URL for Twitch Drops (Docs/roadmap.md step 21).
+           When the sa-ext-f2p sign-in endpoint exists, set data-connect-url to it and remove the disabled state.
+           The endpoint runs "Sign in with Twitch" and returns here with ?connected=1 (or ?error=...). -->
+      <div class="btns" style="justify-content:center">
+        <a id="connect" class="btn btn-gold" role="button" aria-disabled="true" data-connect-url="">Connect with Twitch</a>
+      </div>
+      <div id="status" class="status" role="status">Twitch Drops for Stream Animals are coming soon. Check back here when a campaign is announced.</div>
+      <p class="muted small" style="margin-top:18px">Claimed a drop before connecting? That's fine: rewards are kept for you. See the <a href="/privacy/">privacy policy</a> for what we store.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var btn = document.getElementById("connect");
+  var status = document.getElementById("status");
+  var url = btn.getAttribute("data-connect-url");
+  if (url) {
+    btn.setAttribute("href", url);
+    btn.removeAttribute("aria-disabled");
+    status.textContent = "Sign in with Twitch to link your account.";
+  } else {
+    btn.addEventListener("click", function (e) { e.preventDefault(); });
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get("connected") === "1") status.textContent = "You're connected. Drops you claim on Twitch will go to your Stream Animals account.";
+  else if (q.get("error")) status.textContent = "Something went wrong connecting your account. Please try again.";
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>&copy; <span data-year>2026</span> Smash Bolt Games</div>
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/support/">Support</a>
+      <a href="mailto:support@smashboltgames.com">support@smashboltgames.com</a>
+    </nav>
+  </div>
+</footer>
+<script>document.querySelectorAll("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

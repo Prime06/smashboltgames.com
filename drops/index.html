@@ -36,10 +36,10 @@
       <h1>Connect Twitch to Stream Animals</h1>
       <p class="muted">Watch Stream Animals on Twitch during a Drops campaign to earn Treats and drop-only cosmetics. Connect your Twitch account here so we can send your rewards to your animal.</p>
       <!-- Connection URL for Twitch Drops (Docs/roadmap.md step 21).
-           When the sa-ext-f2p sign-in endpoint exists, set data-connect-url to it and remove the disabled state.
+           data-connect-url is the ConnectUrl output of sa-ext-drops-prod (Extension/backend/drops). Empty it to turn the button off.
            The endpoint runs "Sign in with Twitch" and returns here with ?connected=1 (or ?error=...). -->
       <div class="btns" style="justify-content:center">
-        <a id="connect" class="btn btn-gold" role="button" aria-disabled="true" data-connect-url="">Connect with Twitch</a>
+        <a id="connect" class="btn btn-gold" role="button" aria-disabled="true" data-connect-url="https://vlxnwbjb7pp7ip52x2u2ysfsmi0yjymw.lambda-url.us-west-2.on.aws/connect">Connect with Twitch</a>
       </div>
       <div id="status" class="status" role="status">Twitch Drops for Stream Animals are coming soon. Check back here when a campaign is announced.</div>
       <p class="muted small" style="margin-top:18px">Claimed a drop before connecting? That's fine: rewards are kept for you. See the <a href="/privacy/">privacy policy</a> for what we store.</p>
@@ -54,7 +54,7 @@
   if (url) {
     btn.setAttribute("href", url);
     btn.removeAttribute("aria-disabled");
-    status.textContent = "Sign in with Twitch to link your account.";
+    status.textContent = "Drops are coming soon. You can connect your Twitch account now to be ready.";
   } else {
     btn.addEventListener("click", function (e) { e.preventDefault(); });
   }

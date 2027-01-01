@@ -18,6 +18,12 @@
 <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+.drops{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:16px}
+.drops li{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.drops img{width:112px;height:112px;border-radius:14px}
+.drops span{font-size:.9em;opacity:.8}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +47,16 @@
       <div class="btns" style="justify-content:center">
         <a id="connect" class="btn btn-gold" role="button" aria-disabled="true" data-connect-url="https://vlxnwbjb7pp7ip52x2u2ysfsmi0yjymw.lambda-url.us-west-2.on.aws/connect">Connect with Twitch</a>
       </div>
-      <div id="status" class="status" role="status">Twitch Drops for Stream Animals are coming soon. Check back here when a campaign is announced.</div>
+      <div id="status" class="status" role="status">The first Drops campaign runs January 8 to February 5, 2027.</div>
+      <h2 style="margin-top:28px">Rewards</h2>
+      <p class="muted" id="dates">January 8 to February 5, 2027, noon to noon Central. Watch any Stream Animals stream that has Drops turned on.</p>
+      <ul class="drops">
+        <li><img src="/assets/img/drops/treats-200.png" alt="" width="160" height="160"><b>200 Treats</b><span>Watch 30 minutes</span></li>
+        <li><img src="/assets/img/drops/purple-name-tag.png" alt="" width="160" height="160"><b>Twitch Purple Name Tag</b><span>Watch 1 hour</span></li>
+        <li><img src="/assets/img/drops/purple-tube.png" alt="" width="160" height="160"><b>Twitch Purple Tube</b><span>Watch 2 hours</span></li>
+        <li><img src="/assets/img/drops/gold-tube.png" alt="" width="160" height="160"><b>Gold Tube</b><span>Watch 4 hours</span></li>
+      </ul>
+      <p class="muted">Claim each reward on Twitch, then open Stream Animals on Steam and go to Customize to put on your new items. Tubes show in Tubing Mode.</p>
       <p class="muted small" style="margin-top:18px">Claimed a drop before connecting? That's fine: rewards are kept for you. See the <a href="/privacy/">privacy policy</a> for what we store.</p>
     </div>
   </div>
@@ -51,10 +66,15 @@
   var btn = document.getElementById("connect");
   var status = document.getElementById("status");
   var url = btn.getAttribute("data-connect-url");
+  // Campaign times (UTC), same as on Twitch. The text changes by itself when it starts and ends.
+  var start = Date.UTC(2027, 0, 8, 18), end = Date.UTC(2027, 1, 5, 18), now = Date.now();
+  var when = function (t) { return new Date(t).toLocaleString("en-US", { timeZone: "America/Chicago", weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + " Central"; };
   if (url) {
     btn.setAttribute("href", url);
     btn.removeAttribute("aria-disabled");
-    status.textContent = "Drops are coming soon. You can connect your Twitch account now to be ready.";
+    status.textContent = now < start ? "Drops start " + when(start) + ". Connect your Twitch account now to be ready."
+      : now < end ? "Drops are live until " + when(end) + "! Connect your Twitch account, then watch to earn."
+      : "This Drops campaign has ended. You can claim rewards you earned until February 19.";
   } else {
     btn.addEventListener("click", function (e) { e.preventDefault(); });
   }
